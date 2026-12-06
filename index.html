@@ -38,7 +38,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;fl
 }
 .modes button.on{background:var(--acc);color:#1a1300}
 .modes .sep{width:1px;background:var(--line);margin:2px 2px}
-.stats{display:flex;gap:10px;justify-content:center;margin-bottom:12px}
+.stats{display:flex;gap:10px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
 .stat{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:8px 18px;text-align:center;min-width:96px}
 .stat .v{font-size:26px;font-weight:800;color:var(--acc);line-height:1.1}
 .stat .l{font-size:12px;color:var(--dim)}
@@ -106,9 +106,9 @@ canvas#chart{display:block;width:100%;max-width:520px;height:130px;margin:0 auto
 .namein{margin-bottom:14px;display:flex;gap:8px;justify-content:center}
 .namein input{
   font-family:inherit;font-size:15px;background:var(--card);border:1px solid var(--line);
-  border-radius:10px;padding:9px 14px;color:var(--txt);width:200px;text-align:center;
+  border-radius:10px;padding:9px 14px;color:var(--txt);width:min(200px,82vw);text-align:center;
 }
-canvas#card{display:none;width:270px;height:337px;border-radius:14px;border:1px solid var(--line);margin:0 auto 14px}
+canvas#card{display:none;width:270px;max-width:100%;height:337px;border-radius:14px;border:1px solid var(--line);margin:0 auto 14px}
 canvas#card.show{display:block}
 footer{margin-top:26px;text-align:center;color:var(--dim);font-size:12px;line-height:2}
 footer a{color:var(--acc);text-decoration:none}
@@ -226,12 +226,12 @@ const TEXTS=[
 ];
 let texts=false,drill=false,sent=false;
 const SENTS=["إيه الأخبار يا صاحبي؟","النهارده الجو حلو جدًا.","عايز أشرب شاي بالنعناع.","يلا بينا نمشي بدري.","المذاكرة مهمة بس الراحة أهم.","كل سنة وأنت طيب يا غالي!","بكرة يوم جديد وأمل جديد.","الضحك بيطول العمر، صدقني.","خد بالك من نفسك كويس أوي.","إن شاء الله كل حاجة هتبقى تمام.","القهوة الصبح ليها طعم تاني.","ماتيجي نلعب جولة سريعة؟"];
-function errTotals(){try{return JSON.parse(localStorage.getItem(LS+"-e")||"{}")}catch(e){return{}}}
+function errTotals(){try{const v=JSON.parse(localStorage.getItem(LS+"-e")||"{}");return (v&&typeof v==="object"&&!Array.isArray(v))?v:{}}catch(e){return{}}}
 const KB_ROWS=["ض ص ث ق ف غ ع ه خ ح ج د".split(" "),"ش س ي ب ل ا ت ن م ك ط".split(" "),"ئ ء ؤ ر لا ى ة و ز ظ".split(" ")];
 let S=null;
 const LS="typing-test-ar-v1";
-function saveBest(m,w){try{const b=JSON.parse(localStorage.getItem(LS)||"{}");if(!b[m]||w>b[m]){b[m]=w;localStorage.setItem(LS,JSON.stringify(b));return true}return false}catch(e){return false}}
-function getBest(m){try{return (JSON.parse(localStorage.getItem(LS)||"{}"))[m]||0}catch(e){return 0}}
+function saveBest(m,w){try{let b=JSON.parse(localStorage.getItem(LS)||"{}");if(!b||typeof b!=="object"||Array.isArray(b))b={};if(!b[m]||w>b[m]){b[m]=w;localStorage.setItem(LS,JSON.stringify(b));return true}return false}catch(e){return false}}
+function getBest(m){try{const b=JSON.parse(localStorage.getItem(LS)||"{}");return ((b&&typeof b==="object"&&!Array.isArray(b))?+b[m]:0)||0}catch(e){return 0}}
 let mode="time",val=60,tash=false;
 function pickWords(){
   if(drill){
@@ -361,7 +361,8 @@ function beep(f,d,type,g){
 function sfx(k){if(k==="ok")beep(560+Math.random()*160,0.05);else if(k==="err")beep(140,0.14,"sawtooth",0.06);else if(k==="word")beep(880,0.07);else if(k==="win"){beep(523,0.12);setTimeout(()=>beep(659,0.12),120);setTimeout(()=>beep(784,0.2),240)}}
 function pushHist(wpm){
   try{
-    const h=JSON.parse(localStorage.getItem(LS+"-h")||"[]");
+    let h=JSON.parse(localStorage.getItem(LS+"-h")||"[]");
+    if(!Array.isArray(h))h=[];
     h.push({w:wpm,t:Date.now()});
     while(h.length>10)h.shift();
     localStorage.setItem(LS+"-h",JSON.stringify(h));
@@ -370,6 +371,7 @@ function pushHist(wpm){
 }
 function renderHist(){
   let h=[];try{h=JSON.parse(localStorage.getItem(LS+"-h")||"[]")}catch(e){}
+  if(!Array.isArray(h))h=[];h=h.filter(x=>x&&typeof x==="object"&&typeof x.w==="number");
   const el=$("hist");
   if(!h.length){el.classList.remove("show");return}
   const mx=Math.max(...h.map(x=>x.w),1);
@@ -619,12 +621,13 @@ buildKB();renderHist();renderWeak();newTest();
 </script>
 <!-- muse-fix: localStorage export/import -->
 <div style="margin:12px;text-align:center">
- <button onclick="museExportLS()">تصدير البيانات</button>
- <label style="cursor:pointer">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
+ <button onclick="museExportLS()" style="min-height:44px;padding:10px 16px">تصدير البيانات</button>
+ <label style="cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
 </div>
 <script>
-function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
-function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){alert('ملف غير صالح');}};r.readAsText(f);}
+function museToast(m){var t=document.getElementById('museToast');if(!t){t=document.createElement('div');t.id='museToast';t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:10px;z-index:99999;max-width:90vw;text-align:center';document.body.appendChild(t);}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2600);}
+function museExportLS(){var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}}catch(e){}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
+function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d!=='object'||Array.isArray(d))throw 0;Object.keys(d).forEach(function(k){if(typeof d[k]==='string'){try{localStorage.setItem(k,d[k]);}catch(e){}}});location.reload();}catch(e){museToast('ملف غير صالح ⚠️');}};r.readAsText(f);}
 </script>
 <!-- muse-fix: زر تثبيت التطبيق (beforeinstallprompt + تعليمات يدوية عربية) -->
 <button id="pwa-install-btn" hidden>تثبيت التطبيق</button>
