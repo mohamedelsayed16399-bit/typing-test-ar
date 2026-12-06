@@ -1,7 +1,7 @@
 // Service Worker — حزمة PWA محلية (مسودة، لم تُنشر ولم تُختبر في متصفح)
-// المشروع: typing-test-ar | الكاش مُصدَّر: typing-test-ar-pwa-v2-184e8320
+// المشروع: typing-test-ar | الكاش مُصدَّر: typing-test-ar-pwa-v3-184e8320
 // الدمج: انسخ ملفات الحزمة إلى جذر المستودع بجوار index.html ثم سجّل sw.js (انظر install.js)
-const CACHE = 'typing-test-ar-pwa-v2-184e8320';
+const CACHE = 'typing-test-ar-pwa-v3-184e8320';
 const CORE = ["./", "./index.html", "./offline.html", "./manifest.json", "./icon.svg", "./install.js"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

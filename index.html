@@ -115,7 +115,10 @@ footer a{color:var(--acc);text-decoration:none}
 @media(max-width:640px){
   .words{font-size:24px}
   .words.tash{font-size:27px}
-  #kb .k{min-width:28px;height:38px;font-size:16px;padding:0 5px}
+  #kb{width:100%}
+  #kb .row{width:100%;gap:3px}
+  #kb .k{flex:1 1 0;min-width:0;height:38px;font-size:16px;padding:0 2px}
+  #kb .k.space{flex:0 1 170px;min-width:0}
   .brand{font-size:22px}
   .stat{min-width:80px;padding:6px 10px}
 }
