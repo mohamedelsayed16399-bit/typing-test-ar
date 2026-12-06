@@ -123,7 +123,9 @@ footer a{color:var(--acc);text-decoration:none}
   .stat{min-width:80px;padding:6px 10px}
 }
 </style>
-<link rel="manifest" href="./manifest.json"></head>
+<link rel="manifest" href="./manifest.json"><style>/* simfix-2026-12-06 tap targets: min touch size 44x44px (simulation #5) */
+button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:44px;min-width:44px}
+</style></head>
 <body>
 <div class="wrap">
 <header>
