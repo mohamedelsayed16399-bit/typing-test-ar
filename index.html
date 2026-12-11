@@ -128,8 +128,10 @@ button,[role="button"],input[type="button"],input[type="submit"],input[type="res
 </style><style>/* ui-fix 2026-12-12: تنسيق أزرار التثبيت والنسخ الاحتياطي (كانت شكلها خام من المتصفح) */
 #pwa-install-btn{display:block;flex:0 0 auto;align-self:center;width:auto;max-width:320px;margin:18px auto 84px;padding:11px 20px;border:0;border-radius:999px;background:#111827;color:#fff;font-family:inherit;font-size:14px;font-weight:700;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
 #pwa-install-help{display:block;max-width:340px;margin:10px auto 84px;padding:12px 14px;border-radius:12px;background:#fff;color:#111827;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:14px;line-height:1.7}
+#pwa-install-btn[hidden],#pwa-install-help[hidden]{display:none!important}
 button[onclick^="museExportLS"],button[onclick^="museImportLS"]{min-height:44px;padding:10px 16px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
 </style>
+
 </head>
 <body>
 <div class="wrap">
