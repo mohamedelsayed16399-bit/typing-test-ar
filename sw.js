@@ -1,5 +1,5 @@
 // service worker — التحديثات توصل للمستخدم على طول، والأوفلاين لسه شغال
-const CACHE = 'typing-test-ar-pwa-v7-184e8320';
+const CACHE = 'typing-test-ar-pwa-v8-184e8320';
 const PREFIX = 'typing-test-ar-';
 const CORE = ["./", "./index.html", "./offline.html", "./manifest.json", "./icon.svg", "./install.js"];
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
