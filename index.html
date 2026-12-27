@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>سرعتك بالعربي | اختبار سرعة الكتابة</title>
 <meta name="description" content="اختبر سرعة كتابتك باللغة العربية: كلمات في الدقيقة، الدقة، خريطة أخطائك، وصورة نتيجة تشاركها مع أصحابك.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0f1220;--bg2:#171b31;--card:#1d2242;--line:#2b3160;
@@ -123,7 +120,7 @@ footer a{color:var(--acc);text-decoration:none}
   .stat{min-width:80px;padding:6px 10px}
 }
 </style>
-<link rel="manifest" href="./manifest.json"><style>/* simfix-2026-12-06 tap targets: min touch size 44x44px (simulation #5) */
+<link rel="manifest" href="manifest.webmanifest"><style>/* simfix-2026-12-06 tap targets: min touch size 44x44px (simulation #5) */
 button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:44px;min-width:44px}
 </style><style>/* ui-fix 2026-12-12: تنسيق أزرار التثبيت والنسخ الاحتياطي (كانت شكلها خام من المتصفح) */
 #pwa-install-btn{display:block;flex:0 0 auto;align-self:center;width:auto;max-width:320px;margin:18px auto 84px;padding:11px 20px;border:0;border-radius:999px;background:#111827;color:#fff;font-family:inherit;font-size:14px;font-weight:700;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
@@ -132,8 +129,65 @@ button,[role="button"],input[type="button"],input[type="submit"],input[type="res
 button[onclick^="museExportLS"],button[onclick^="museImportLS"]{min-height:44px;padding:10px 16px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
 </style>
 
-</head>
+<link rel="icon" href="icon-192.png" type="image/png"></head>
 <body>
+<!-- playhub-apk-banner:v2 -->
+<style id="playhub-apk-style">
+#playhub-apk-banner{position:relative;z-index:2147483000;display:flex;align-items:stretch;gap:4px;
+ flex:none;width:100%;box-sizing:border-box;margin:0;
+ background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;font-family:system-ui,sans-serif;
+ padding:4px 6px;padding-top:calc(4px + env(safe-area-inset-top,0px));box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#playhub-apk-banner a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+ min-height:48px;padding:6px 10px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;
+ line-height:1.25;text-align:center;border-radius:10px}
+#playhub-apk-banner a:active{background:rgba(255,255,255,.18)}
+#playhub-apk-banner button{flex:none;width:48px;min-height:48px;border:0;border-radius:10px;
+ background:rgba(255,255,255,.22);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+</style>
+<div id="playhub-apk-banner" dir="rtl" role="region" aria-label="تثبيت التطبيق">
+<a href="https://mohamedelsayed16399-bit.github.io/typing-test-ar/apk/typing-test-ar.apk" download>📲 ثبّت التطبيق على موبايلك (APK)</a>
+<button type="button" aria-label="إخفاء شريط التثبيت">×</button>
+</div>
+<script id="playhub-apk-script">(function(){
+var B=document.getElementById('playhub-apk-banner');if(!B)return;
+function installed(){try{
+ if(sessionStorage.getItem('playhubInstalled')==='1')return true;
+ var cap=window.Capacitor;
+ if(cap&&((cap.isNativePlatform&&cap.isNativePlatform())||cap.Plugins))return true;
+ if(location.protocol==='capacitor:'||location.protocol==='file:')return true;
+ if(document.referrer.indexOf('android-app://')===0){sessionStorage.setItem('playhubInstalled','1');return true;}
+ if(window.matchMedia&&matchMedia('(display-mode: standalone),(display-mode: fullscreen),(display-mode: minimal-ui)').matches)return true;
+ if(navigator.standalone)return true;
+}catch(e){}return false;}
+var shifted=[];
+function unshift(){shifted.forEach(function(el){try{el.style.translate=el.dataset.playhubPrevTranslate||'';delete el.dataset.playhubPrevTranslate;}catch(e){}});shifted=[];}
+function shiftFixed(){
+ var h=B.offsetHeight;if(!h)return;
+ var els=document.querySelectorAll('body *');
+ for(var i=0;i<els.length;i++){var el=els[i];
+  if(el===B||B.contains(el)||el.dataset.playhubPrevTranslate!==undefined)continue;
+  var cs;try{cs=getComputedStyle(el);}catch(e){continue;}
+  if(cs.position!=='fixed')continue;
+  var r=el.getBoundingClientRect();
+  if(r.width===0||r.height===0)continue;
+  if(r.width>=innerWidth*0.92&&r.height>=innerHeight*0.85)continue; /* كانفس/خلفية ملء الشاشة */
+  if(r.top<h&&r.bottom>0){el.dataset.playhubPrevTranslate=el.style.translate||'';
+   el.style.translate='0 '+h+'px';shifted.push(el);}
+ }
+}
+function dismiss(){try{sessionStorage.setItem('playhubApkDismissed','1');}catch(e){}
+ unshift();B.remove();var s=document.getElementById('playhub-apk-style');if(s)s.remove();}
+if(installed()||(function(){try{return sessionStorage.getItem('playhubApkDismissed')==='1';}catch(e){return false;}})()){B.remove();return;}
+B.querySelector('button').addEventListener('click',dismiss);
+try{var r0=B.getBoundingClientRect();
+ if(r0.top>0)B.style.marginTop=(-r0.top)+'px';
+ if(r0.left>0){B.style.marginLeft=(-r0.left)+'px';B.style.marginRight=(-(innerWidth-r0.right))+'px';B.style.width='auto';}
+}catch(e){}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',shiftFixed);else shiftFixed();
+setTimeout(shiftFixed,600);setTimeout(shiftFixed,1800);
+})();</script>
+<!-- /playhub-apk-banner:v2 -->
+
 <div class="wrap">
 <header>
   <div class="brand">سرعتك <span>بالعربي</span></div>
@@ -648,11 +702,9 @@ function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader(
 </div>
 <script src="./install.js" defer></script>
 
-<!-- apk-install-btn:v1 -->
-<div id="apkInstallBtn" dir="rtl" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 6px 24px rgba(0,0,0,.45);font-family:system-ui,sans-serif;max-width:94vw">
-<a href="https://mohamedelsayed16399-bit.github.io/typing-test-ar/apk/typing-test-ar.apk" download style="color:#fff;text-decoration:none;font-weight:800;font-size:16px;white-space:nowrap">📲 ثبّت التطبيق على موبايلك</a>
-<button aria-label="إخفاء" onclick="try{sessionStorage.setItem('apkBtnDismissed','1')}catch(e){};document.getElementById('apkInstallBtn').remove()" style="background:rgba(255,255,255,.25);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;flex:none">×</button>
-</div>
-<script>(function(){try{var n=(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||Capacitor.Plugins))||location.protocol==='capacitor:'||location.protocol==='file:'||document.referrer.indexOf('android-app://')===0;if(n||sessionStorage.getItem('apkBtnDismissed')){var e=document.getElementById('apkInstallBtn');if(e)e.remove();}}catch(e){}})();</script>
+<script id="playhub-sw-register">(function(){try{
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});}
+}catch(e){}})();</script>
 </body>
 </html>
